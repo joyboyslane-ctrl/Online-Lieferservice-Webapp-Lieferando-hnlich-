@@ -1,0 +1,134 @@
+/* Globale Styles: Warmes Food-Delivery Design-System für SCHNELL */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --base: #0F0A07;
+  --surface: #1A1108;
+  --card: #231810;
+  --brand: #FF5722;
+  --brand-light: #FF8A65;
+  --brand-dark: #E64A19;
+  --warm: #FFF8F5;
+  --muted: #C4B5AC;
+  --faint: #7A6860;
+  --border: rgba(255,248,245,0.08);
+  --border-hover: rgba(255,248,245,0.15);
+}
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    background-color: var(--base);
+    color: var(--warm);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--brand); color: #fff; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--base); }
+  ::-webkit-scrollbar-thumb { background: #3a2a20; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--brand-dark); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+}
+
+@layer components {
+  /* Karten */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .card-hover {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: all 0.3s;
+  }
+  .card-hover:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-brand text-white font-body font-semibold px-6 py-3 rounded-xl text-sm
+           hover:bg-brand-dark active:scale-[0.98] transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    box-shadow: 0 4px 16px rgba(255,87,34,0.3);
+  }
+  .btn-secondary {
+    @apply border border-white/15 text-warm font-body font-medium px-6 py-3 rounded-xl text-sm
+           hover:border-brand/50 hover:text-brand active:scale-[0.98] transition-all duration-200;
+  }
+  .btn-ghost {
+    @apply text-warm/60 font-body font-medium px-4 py-2 rounded-xl text-sm
+           hover:text-warm hover:bg-white/5 active:scale-[0.98] transition-all duration-200;
+  }
+
+  /* Inputs */
+  .input-base {
+    @apply w-full bg-[#1A1108] border border-white/10 rounded-xl px-4 py-3 text-warm
+           placeholder-white/25 text-sm font-body transition-all duration-200
+           focus:outline-none focus:border-brand/50 focus:ring-1 focus:ring-brand/20;
+  }
+
+  /* Badges */
+  .badge { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium; }
+  .badge-brand { @apply badge bg-brand/20 text-brand-light border border-brand/30; }
+  .badge-success { @apply badge bg-green-900/40 text-green-400 border border-green-500/30; }
+  .badge-warning { @apply badge bg-yellow-900/40 text-yellow-400 border border-yellow-500/30; }
+  .badge-gray { @apply badge bg-white/10 text-warm/50 border border-white/10; }
+
+  /* Layout */
+  .page-container { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+  .section-title { @apply font-display text-3xl md:text-4xl font-bold text-warm tracking-tight; }
+
+  /* Skeleton */
+  .skeleton {
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+    background-size: 300%;
+    animation: shimmer 2s infinite;
+    border-radius: 12px;
+  }
+
+  /* Divider */
+  .divider { height: 1px; background: var(--border); }
+  .divider-brand { height: 1px; background: linear-gradient(90deg, transparent, var(--brand), transparent); opacity: 0.4; }
+
+  /* Rating Sterne */
+  .star-filled { color: #FFC107; }
+  .star-empty { color: rgba(255,255,255,0.15); }
+
+  /* Status-Tracking-Schritt */
+  .tracking-step-active { @apply text-brand border-brand bg-brand/10; }
+  .tracking-step-done { @apply text-green-400 border-green-500/50 bg-green-900/20; }
+  .tracking-step-pending { @apply text-warm/30 border-white/10 bg-white/5; }
+}
+
+@layer utilities {
+  .text-gradient-brand {
+    background: linear-gradient(135deg, var(--brand), var(--brand-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Animationen */
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes fadeUp { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+
+/* Toast Override */
+.custom-toast {
+  background: var(--card) !important;
+  color: var(--warm) !important;
+  border: 1px solid var(--border) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.875rem !important;
+  border-radius: 12px !important;
+}
